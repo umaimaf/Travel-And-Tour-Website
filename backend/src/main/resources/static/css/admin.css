@@ -1,0 +1,13 @@
+.sidebar {
+    width: 3000px;
+    height: 100vh;
+    position: fixed;
+}
+
+.container {
+    margin-left: 260px;
+}
+
+.card {
+    border-radius: 12px;
+}

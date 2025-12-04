@@ -1,0 +1,107 @@
+<div th:fragment="sidebar">
+
+    <style>
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #1f2329;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            padding: 25px 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto; /* Scrollable */
+            scrollbar-width: thin;
+        }
+
+        /* Scrollbar style */
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 5px;
+        }
+
+        .sidebar h2 {
+            margin: 0 0 25px 0;
+            font-size: 22px;
+            font-weight: 700;
+            text-align: center;
+            color: #e4e6eb;
+        }
+
+        .menu {
+            list-style: none;
+            padding: 0;
+            flex: 1; /* Push logout to bottom */
+        }
+
+        .menu li {
+            margin: 12px 0;
+        }
+
+        .menu a {
+            display: block;
+            padding: 12px 16px;
+            text-decoration: none;
+            color: #cfd2d6;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .menu a:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        .logout-container {
+            margin-top: auto; /* Pushes logout to bottom */
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            color: #fff;
+            padding: 12px 0;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s ease;
+            width: 100%;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+    </style>
+
+    <div class="sidebar">
+
+        <h2>ADMIN PANEL</h2>
+
+        <ul class="menu">
+            <li><a href="/admin/dashboard">Dashboard</a></li>
+            <li><a href="/admin/destinations">Manage Destinations</a></li>
+            <li><a href="/admin/packages">Travel Packages</a></li>
+            <li><a href="/admin/bookings">Customer Bookings</a></li>
+            <li><a href="/admin/payments">Payments</a></li>
+            <li><a href="/admin/hotels">Hotels</a></li>
+            <li><a href="/admin/transport">Transport</a></li>
+            <li><a href="/admin/offers">Offers</a></li>
+            <li><a href="/admin/bank">Bank Account Details</a></li>
+        </ul>
+
+        <form th:action="@{/admin/logout}" method="post">
+            <button type="submit" class="btn btn-danger">Logout</button>
+        </form>
+
+
+
+    </div>
+
+</div>

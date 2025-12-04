@@ -1,0 +1,33 @@
+<div th:fragment="header" class="header">
+
+    <div class="logo">TravelX</div>
+
+    <nav class="header-nav">
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/packages}">Packages</a>
+        <a th:href="@{/contact}">Contact</a>
+    </nav>
+
+    <!-- USER LOGGED IN -->
+    <div th:if="${session.user != null}" style="display:flex; gap:10px; align-items:center;">
+        <span class="text-white fw-bold">
+            Hello, <span th:text="${session.user.fullName}"></span>
+        </span>
+
+        <button class="login-btn" th:onclick="'window.location.href=\'/user/bookings/history\''">
+            My Bookings
+        </button>
+
+        <button class="login-btn" th:onclick="'window.location.href=\'/user/logout\''">
+            Logout
+        </button>
+    </div>
+
+    <!-- USER NOT LOGGED IN -->
+    <div th:if="${session.user == null}">
+        <button class="login-btn" th:onclick="'window.location.href=\'/user/login\''">
+            Login
+        </button>
+    </div>
+
+</div>

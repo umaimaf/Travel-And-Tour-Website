@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: header}"></head>
+
+<body>
+
+<div class="d-flex">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <div class="container p-4" style="margin-left: 260px;">
+
+    <h2 class="mb-4"
+            th:text="${destination.id == null} ? 'Add Destination' : 'Edit Destination'"></h2>
+
+        <form th:action="@{/admin/destinations/save}"
+              th:object="${destination}"
+              method="post"
+              class="mt-3">
+
+            <input type="hidden" th:field="*{id}"/>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Name</label>
+                <input type="text" class="form-control" th:field="*{name}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Country</label>
+                <input type="text" class="form-control" th:field="*{country}" required>
+            </div>
+
+            <!-- Image name input -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Image File Name</label>
+                <input type="text" class="form-control"
+                       placeholder="e.g., paris.jpg"
+                       th:field="*{image}" required>
+
+                <div th:if="${destination.image}" class="mt-2">
+                    <p class="text-muted small">Current Image Preview:</p>
+                    <img th:src="@{|/images/destinations/${destination.image}|}"
+                         style="width:120px; height:90px; object-fit:cover; border-radius:6px;">
+                </div>
+            </div>
+
+            <button class="btn btn-success">Save</button>
+            <a th:href="@{/admin/destinations}" class="btn btn-secondary ms-2">Cancel</a>
+
+        </form>
+    </div>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>
+
+

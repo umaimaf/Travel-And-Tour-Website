@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/header :: header}"></head>
+
+<body>
+<div class="d-flex">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <div class="container p-4" style="margin-left: 260px;">
+
+    <div class="d-flex justify-content-between mb-3">
+            <h2>Manage Payments</h2>
+        </div>
+
+        <table class="table table-bordered">
+            <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>User ID</th>
+                <th>Booking</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="p : ${payments}">
+                <td th:text="${p.id}"></td>
+                <td th:text="${p.userId}"></td>
+
+                <!-- FIXED: display booking package title -->
+                <td th:text="${p.bookingRequest != null ? p.bookingRequest.travelPackage.title : 'No Booking'}"></td>
+
+                <td>$<span th:text="${p.amount}"></span></td>
+
+                <td>
+        <span class="badge"
+              th:classappend="${p.status == 'Pending' ? 'bg-warning text-dark' :
+                               p.status == 'Paid' ? 'bg-success' :
+                               'bg-danger'}"
+              th:text="${p.status}">
+        </span>
+                </td>
+
+                <td th:text="${#dates.format(p.paymentDate,'yyyy-MM-dd')}"></td>
+
+                <td>
+                    <a th:if="${p.status == 'Pending'}"
+                       th:href="@{'/admin/payments/paid/' + ${p.id}}"
+                       class="btn btn-success btn-sm">
+                        Mark Paid
+                    </a>
+
+                    <a th:if="${p.status == 'Paid'}"
+                       th:href="@{'/admin/payments/refund/' + ${p.id}}"
+                       onclick="return confirm('Refund this payment?')"
+                       class="btn btn-danger btn-sm">
+                        Refund
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+
+
+
+        </table>
+
+    </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

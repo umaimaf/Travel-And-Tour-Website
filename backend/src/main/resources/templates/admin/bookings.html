@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/header :: header}"></head>
+
+<body>
+
+<div class="d-flex">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <div class="container p-4" style="margin-left: 260px;">
+
+    <!-- PAGE HEADER -->
+        <div class="d-flex justify-content-between mb-3">
+            <h2>Customer Bookings</h2>
+        </div>
+
+        <!-- MATCHING TABLE STYLE -->
+        <table class="table table-bordered">
+            <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>User ID</th>
+                <th>Package</th>
+                <th>Status</th>
+                <th>Date Requested</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="b : ${bookings}">
+                <td th:text="${b.id}"></td>
+                <td th:text="${b.userId}"></td>
+                <td th:text="${b.travelPackage.title}"></td>
+
+                <td>
+                    <span class="badge"
+                        th:classappend="${b.status == null ? 'bg-warning text-dark' :
+                           b.status == 'Pending' ? 'bg-warning text-dark' :
+                           b.status == 'Approved' ? 'bg-success' :
+                           'bg-danger'}"
+                        th:text="${b.status == null ? 'Pending' : b.status}">
+                    </span>
+                </td>
+
+                <td th:text="${#dates.format(b.dateRequested,'yyyy-MM-dd')}"></td>
+
+                <td>
+                    <a th:href="@{'/admin/bookings/approve/' + ${b.id}}"
+                       class="btn btn-success btn-sm me-2">
+                        Approve
+                    </a>
+
+                    <a th:href="@{'/admin/bookings/reject/' + ${b.id}}"
+                       onclick="return confirm('Reject this booking?')"
+                       class="btn btn-danger btn-sm">
+                        Reject
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+
+        </table>
+    </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

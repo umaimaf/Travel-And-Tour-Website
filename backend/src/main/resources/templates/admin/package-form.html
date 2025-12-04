@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: header}"></head>
+
+<body>
+
+<div class="d-flex">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <div class="container p-4" style="margin-left: 260px;">
+
+    <h2 th:text="${package.id == null ? 'Add Package' : 'Edit Package'}"></h2>
+
+        <form th:action="@{/admin/packages/save}"
+              th:object="${package}"
+              method="post">
+
+            <input type="hidden" th:field="*{id}" />
+
+            <!-- TITLE -->
+            <div class="mb-3">
+                <label class="form-label">Package Title</label>
+                <input type="text" th:field="*{title}" class="form-control" required />
+            </div>
+
+            <!-- PRICE -->
+            <div class="mb-3">
+                <label class="form-label">Price</label>
+                <input type="number" th:field="*{price}" step="0.01" class="form-control" required />
+            </div>
+
+            <!-- DAYS -->
+            <div class="mb-3">
+                <label class="form-label">Days</label>
+                <input type="number" th:field="*{days}" class="form-control" required />
+            </div>
+
+            <!-- DESTINATION -->
+            <div class="mb-3">
+                <label class="form-label">Destination</label>
+                <select class="form-select" id="destinationSelect"
+                        th:field="*{destination.id}" required>
+
+                    <option value="">Select Destination</option>
+
+                    <option th:each="d : ${destinations}"
+                            th:value="${d.id}"
+                            th:text="${d.name}">
+                    </option>
+
+                </select>
+            </div>
+
+            <!-- HOTEL -->
+            <div class="mb-3">
+                <label class="form-label">Select Hotel</label>
+                <select class="form-select" id="hotelSelect" name="hotelId" required>
+
+                    <option value="">Select Hotel</option>
+
+                    <option th:each="h : ${hotels}"
+                            th:value="${h.id}"
+                            th:selected="${package.linkedServices != null
+                                           and !package.linkedServices.isEmpty()
+                                           and package.linkedServices[0].hotel != null
+                                           and package.linkedServices[0].hotel.id == h.id}"
+                            th:text="${h.name}">
+                    </option>
+
+                </select>
+            </div>
+
+            <!-- TRANSPORT -->
+            <div class="mb-3">
+                <label class="form-label">Select Transport</label>
+                <select class="form-select" id="transportSelect" name="transportId" required>
+
+                    <option value="">Select Transport</option>
+
+                    <option th:each="t : ${transports}"
+                            th:value="${t.id}"
+                            th:selected="${package.linkedServices != null
+                                           and !package.linkedServices.isEmpty()
+                                           and package.linkedServices[0].transport != null
+                                           and package.linkedServices[0].transport.id == t.id}"
+                            th:text="${t.vehicleType}">
+                    </option>
+
+                </select>
+            </div>
+
+            <!-- OFFERS -->
+            <div class="mb-3">
+                <label class="form-label">Select Offers (optional)</label>
+
+                <div th:each="o : ${offers}" class="form-check">
+                    <input type="checkbox"
+                           name="offerIds"
+                           th:value="${o.id}"
+                           class="form-check-input"
+                           th:checked="${package.offers != null and package.offers.contains(o)}" />
+                    <label class="form-check-label" th:text="${o.name}"></label>
+                </div>
+            </div>
+
+            <!-- IMAGES -->
+            <div class="mb-3">
+                <label class="form-label">Image Names (comma separated)</label>
+                <input type="text" name="imageNames"
+                       placeholder="paris1.jpg, paris2.jpg, maldives1.jpg"
+                       class="form-control" />
+            </div>
+
+            <!-- EXISTING IMAGES -->
+            <div class="mb-3" th:if="${package.images != null and !package.images.isEmpty()}">
+                <label class="form-label">Existing Images</label>
+                <div class="d-flex flex-wrap gap-2">
+                    <img th:each="img : ${package.images}"
+                         th:src="@{'/images/destinations/' + ${img.imagePath}}"
+                         style="height:90px; width:140px; object-fit:cover; border-radius:5px;" />
+                </div>
+            </div>
+
+            <button class="btn btn-success">Save</button>
+            <a th:href="@{/admin/packages}" class="btn btn-secondary">Cancel</a>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- AJAX SCRIPT -->
+<script>
+    document.getElementById("destinationSelect").addEventListener("change", function () {
+        let destId = this.value;
+
+        if (!destId) return;
+
+        // ---------------- Load Hotels ----------------
+        fetch(`/admin/packages/hotels/by-destination/${destId}`)
+            .then(res => res.json())
+            .then(data => {
+                let hotelSelect = document.getElementById("hotelSelect");
+                hotelSelect.innerHTML = `<option value="">Select Hotel</option>`;
+                data.forEach(h => {
+                    hotelSelect.innerHTML += `<option value="${h.id}">${h.name}</option>`;
+                });
+            });
+
+        // ---------------- Load Transports ----------------
+        fetch(`/admin/packages/transports/by-destination/${destId}`)
+            .then(res => res.json())
+            .then(data => {
+                let transportSelect = document.getElementById("transportSelect");
+                transportSelect.innerHTML = `<option value="">Select Transport</option>`;
+                data.forEach(t => {
+                    transportSelect.innerHTML += `<option value="${t.id}">${t.vehicleType}</option>`;
+                });
+            });
+    });
+</script>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+

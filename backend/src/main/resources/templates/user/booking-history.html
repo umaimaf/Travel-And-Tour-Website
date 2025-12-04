@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Your Bookings</title>
+
+    <link rel="stylesheet" th:href="@{/css/user.css}"/>
+
+    <style>
+        .booking-wrapper {
+            max-width: 1050px;
+            margin: 40px auto;
+        }
+
+        .booking-card {
+            background: #ffffff;
+            padding: 25px 30px;
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+            margin-bottom: 25px;
+        }
+
+        .booking-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .booking-info {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .status-pending {
+            background: #ffe8a1;
+            color: #917000;
+        }
+
+        .status-approved {
+            background: #c6f6d5;
+            color: #0f6b29;
+        }
+
+        .status-rejected {
+            background: #ffd2d2;
+            color: #8b0000;
+        }
+
+        .feedback-btn {
+            background: #0000FF;
+            padding: 8px 16px;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            float: right;
+        }
+
+        .feedback-btn:hover {
+            background: #0000cc;
+        }
+
+        .not-allowed {
+            font-size: 13px;
+            color: gray;
+            float: right;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/user-header :: header}"></div>
+
+<div class="booking-wrapper">
+
+    <h2>Your Booking History</h2>
+
+    <!-- Loop -->
+    <div th:each="b : ${bookings}" class="booking-card">
+
+        <div class="booking-title" th:text="${b.travelPackage.title}"></div>
+
+        <div class="booking-info">
+            <strong>Travel Dates:</strong>
+            <span th:text="${#dates.format(b.startDate,'dd MMM yyyy')}"></span> –
+            <span th:text="${#dates.format(b.endDate,'dd MMM yyyy')}"></span>
+        </div>
+
+        <div class="booking-info">
+            <strong>Travelers:</strong> <span th:text="${b.travelers}"></span>
+        </div>
+
+        <div class="booking-info">
+            <strong>Total Amount:</strong> $ <span th:text="${b.totalAmount}"></span>
+        </div>
+
+        <!-- STATUS BADGE -->
+        <div th:switch="${b.status}">
+            <span th:case="'Pending'" class="status-badge status-pending">Pending</span>
+            <span th:case="'Approved'" class="status-badge status-approved">Approved</span>
+            <span th:case="'Rejected'" class="status-badge status-rejected">Rejected</span>
+        </div>
+
+    </div>
+
+</div>
+
+<div th:replace="~{fragments/user-footer :: footer}"></div>
+
+</body>
+</html>

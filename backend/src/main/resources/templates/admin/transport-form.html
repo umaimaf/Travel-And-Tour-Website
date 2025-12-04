@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: header}"></head>
+
+<body>
+
+<div class="d-flex">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <<div class="container p-4" style="margin-left: 260px;">
+
+
+<h2 th:text="${transport.id == null} ? 'Add Transport' : 'Edit Transport'" class="mb-4"></h2>
+
+        <form th:action="@{/admin/transport/save}" th:object="${transport}" method="post">
+
+            <input type="hidden" th:field="*{id}"/>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Vehicle Type</label>
+                <input class="form-control" required th:field="*{vehicleType}">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Seats</label>
+                <input type="number" class="form-control" th:field="*{seats}">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Driver Name</label>
+                <input class="form-control" th:field="*{driverName}">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Contact</label>
+                <input class="form-control" th:field="*{contact}">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Destination</label>
+                <select class="form-select" th:field="*{destination}" required>
+                    <option value="">Select Destination</option>
+                    <option th:each="d : ${destinations}"
+                            th:value="${d.id}"
+                            th:text="${d.name}">
+                    </option>
+                </select>
+            </div>
+
+            <button class="btn btn-success">Save</button>
+            <a th:href="@{/admin/transport}" class="btn btn-secondary ms-2">Cancel</a>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>
+

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: header}"></head>
+
+<body>
+<div class="d-flex">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <div class="container p-4" style="margin-left: 260px;">
+
+    <h2 class="mb-4"
+            th:text="${hotel.id == null} ? 'Add Hotel' : 'Edit Hotel'"></h2>
+
+        <form th:action="@{/admin/hotels/save}" th:object="${hotel}" method="post">
+
+            <input type="hidden" th:field="*{id}"/>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Hotel Name</label>
+                <input type="text" class="form-control" th:field="*{name}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Location</label>
+                <input type="text" class="form-control" th:field="*{location}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Rating (1–5)</label>
+                <input type="number" class="form-control" th:field="*{rating}" min="1" max="5" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Price per Night</label>
+                <input type="number" step="0.01" class="form-control" th:field="*{price}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Contact</label>
+                <input type="text" class="form-control" th:field="*{contact}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Destination</label>
+                <select class="form-select" th:field="*{destination.id}" required>
+                    <option value="">Select Destination</option>
+                    <option th:each="d : ${destinations}"
+                            th:value="${d.id}"
+                            th:text="${d.name}">
+                    </option>
+                </select>
+            </div>
+
+            <button class="btn btn-success">Save</button>
+            <a th:href="@{/admin/hotels}" class="btn btn-secondary ms-2">Cancel</a>
+
+        </form>
+    </div>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
+

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: header"></head>
+
+<body>
+
+<div class="d-flex">
+
+    <!-- Sidebar -->
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <!-- Main Content -->
+    <div class="container p-4" style="margin-left: 250px;">
+        <h2 class="mb-4">Admin Dashboard</h2>
+
+        <!-- Cards Row -->
+        <div class="row g-4">
+
+            <!-- Total Destinations -->
+            <div class="col-md-3">
+                <div class="card text-white bg-primary shadow">
+                    <div class="card-body">
+                        <h4 th:text="${totalDestinations}">0</h4>
+                        <p>Total Destinations</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Packages -->
+            <div class="col-md-3">
+                <div class="card text-white bg-success shadow">
+                    <div class="card-body">
+                        <h4 th:text="${totalPackages}">0</h4>
+                        <p>Total Packages</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pending Bookings -->
+            <div class="col-md-3">
+                <div class="card text-white bg-warning shadow">
+                    <div class="card-body">
+                        <h4 th:text="${pendingBookings}">0</h4>
+                        <p>Pending Bookings</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pending Payments -->
+            <div class="col-md-3">
+                <div class="card text-white bg-danger shadow">
+                    <div class="card-body">
+                        <h4 th:text="${pendingPayments}">0</h4>
+                        <p>Pending Payments</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Chart -->
+        <div class="card mt-5 shadow">
+            <div class="card-body">
+                <h5>Monthly Bookings</h5>
+                <canvas id="bookingChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<div th:replace="fragments/footer :: footer"></div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const months = /*[[${months}]]*/ [];
+    const bookingCounts = /*[[${monthlyBookingCounts}]]*/ [];
+
+    new Chart(document.getElementById('bookingChart'), {
+        type: 'line',
+        data: {
+            labels: months,
+            datasets: [{
+                label: 'Bookings',
+                data: bookingCounts,
+                borderWidth: 2,
+                borderColor: 'blue',
+                backgroundColor: 'rgba(0,0,255,0.1)',
+                tension: 0.3
+            }]
+        }
+    });
+</script>
+
+
+</body>
+</html>

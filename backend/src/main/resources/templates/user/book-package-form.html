@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Package</title>
+
+    <!-- Load User CSS -->
+    <link rel="stylesheet" th:href="@{/css/user.css}">
+
+    <style>
+        .booking-container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+        .booking-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 700;
+            font-size: 28px;
+        }
+        .input-box {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #e63946;
+            color: white;
+            font-size: 18px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background: #c71c2c;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/user-header :: header}"></div>
+
+<div class="booking-container">
+
+    <h2>Book: <span th:text="${package.title}"></span></h2>
+
+    <form th:action="@{/user/bookings/book}" method="post">
+
+    <input type="hidden" name="packageId" th:value="${package.id}">
+        <input type="hidden" id="days" th:value="${package.days}">
+
+        <label>Start Date</label>
+        <input id="start-date" type="date" name="startDate" class="input-box" required>
+
+        <label>End Date</label>
+        <input id="end-date" type="date" name="endDate" class="input-box" readonly>
+
+        <label>Travelers</label>
+        <input type="number" name="travelers" class="input-box" min="1" required>
+
+        <button class="submit-btn">Proceed to Payment</button>
+    </form>
+</div>
+
+<div th:replace="~{fragments/user-footer :: footer}"></div>
+
+<script>
+    const startInput = document.getElementById("start-date");
+    const endInput = document.getElementById("end-date");
+    const days = parseInt(document.getElementById("days").value);
+
+    startInput.addEventListener("change", () => {
+        let start = new Date(startInput.value);
+        if (!isNaN(start)) {
+            start.setDate(start.getDate() + days);
+            endInput.value = start.toISOString().split("T")[0];
+        }
+    });
+</script>
+
+</body>
+</html>

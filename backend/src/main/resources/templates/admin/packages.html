@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: header}"></head>
+
+<body>
+
+<div class="d-flex">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <div class="container p-4" style="margin-left: 260px;">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Manage Packages</h2>
+
+            <!-- Search Bar -->
+            <form action="/admin/packages/search" method="get" class="d-flex" style="max-width: 350px;">
+                <input type="text" name="keyword"
+                       class="form-control me-2"
+                       placeholder="Search packages..."
+                       th:value="${keyword}">
+                <button class="btn btn-primary" type="submit">Search</button>
+            </form>
+
+            <a th:href="@{/admin/packages/add}" class="btn btn-primary ms-3">+ Add Package</a>
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-4" th:each="p : ${packages}">
+
+                <div class="card shadow-sm border-0 h-100">
+
+                    <!-- Show first image -->
+                    <img th:if="${p.images != null and !p.images.isEmpty()}"
+                         th:src="@{${p.images[0].imagePath}}"
+                         class="card-img-top"
+                         style="height:200px; object-fit:cover;" />
+
+                    <!-- Placeholder -->
+                    <img th:if="${p.images == null or p.images.isEmpty()}"
+                         src="/images/no-image.png"
+                         class="card-img-top"
+                         style="height:200px; object-fit:cover;" />
+
+                    <div class="card-body">
+                        <h5 th:text="${p.title}"></h5>
+
+                        <p><strong>Destination:</strong>
+                            <span th:text="${p.destination.name}"></span>
+                        </p>
+
+                        <p><strong>Price:</strong> $<span th:text="${p.price}"></span></p>
+                        <p><strong>Days:</strong> <span th:text="${p.days}"></span></p>
+
+                        <p th:if="${p.offers != null and !p.offers.isEmpty()}">
+                            <strong>Offers:</strong>
+                            <span th:each="o : ${p.offers}"
+                                  th:text="${o.name}"
+                                  class="badge bg-success me-1"></span>
+                        </p>
+                    </div>
+
+                    <div class="card-footer d-flex justify-content-between bg-white border-0">
+                        <a th:href="@{'/admin/packages/edit/' + ${p.id}}"
+                           class="btn btn-warning btn-sm">Edit</a>
+
+                        <a th:href="@{'/admin/packages/delete/' + ${p.id}}"
+                           onclick="return confirm('Delete this package?')"
+                           class="btn btn-danger btn-sm">Delete</a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

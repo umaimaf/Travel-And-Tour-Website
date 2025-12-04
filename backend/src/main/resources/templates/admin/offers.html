@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/header :: header}"></head>
+
+<body>
+<div class="d-flex">
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <div class="container p-4" style="margin-left: 260px;">
+
+    <div class="d-flex justify-content-between mb-3">
+            <h2>Manage Offers</h2>
+            <a th:href="@{/admin/offers/add}" class="btn btn-primary">+ Add Offer</a>
+        </div>
+
+        <table class="table table-bordered">
+            <thead class="table-light">
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Value</th>
+                <th>Status</th>
+                <th>Validity</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="o : ${offers}">
+                <td th:text="${o.name}"></td>
+                <td th:text="${o.discountType}"></td>
+                <td th:text="${o.discountValue}"></td>
+                <td th:text="${o.status}"></td>
+                <td>
+                    <span th:text="${o.startDate}"></span> -
+                    <span th:text="${o.endDate}"></span>
+                </td>
+
+                <td>
+                    <a th:href="@{'/admin/offers/edit/' + ${o.id}}" class="btn btn-warning btn-sm">Edit</a>
+                    <a th:href="@{'/admin/offers/delete/' + ${o.id}}"
+                       onclick="return confirm('Delete this offer?')"
+                       class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Package Details</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- User CSS -->
+    <link rel="stylesheet" th:href="@{/css/user.css}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div th:replace="fragments/user-header :: header"></div>
+
+<div class="container mt-5">
+
+    <button class="btn btn-dark mb-3" onclick="window.location.href='/packages'">← Back to Packages</button>
+
+    <h2 class="fw-bold" th:text="${package.title}"></h2>
+
+    <!-- 3 IMAGES IN A ROW -->
+    <div class="row mb-4" th:if="${package.images.size() > 0}">
+        <div class="col-md-4 mb-3" th:each="img : ${package.images}">
+            <img th:src="@{${img.imagePath}}"
+                 class="img-fluid"
+                 style="width: 100%; height: 220px; object-fit: cover; border-radius: 12px;">
+        </div>
+    </div>
+
+
+    <!-- PRICE + DISCOUNT -->
+    <div class="mb-4">
+        <h4>
+            Price:
+
+            <!-- No offer -->
+            <span th:if="${package.offers == null or package.offers.isEmpty()}">
+                $<span th:text="${package.price}"></span>
+            </span>
+
+            <!-- Offer exists -->
+            <span th:if="${package.offers != null and !package.offers.isEmpty()}">
+                <!-- original price -->
+                <del class="text-danger">$<span th:text="${package.price}"></span></del>
+
+                &nbsp;
+
+                <!-- discounted price -->
+                <span class="text-success fw-bold">
+                    $<span th:text="${
+                        #numbers.formatDecimal(
+                            package.price -
+                            (package.offers.get(0).discountType == 'PERCENT' ?
+                                (package.price * package.offers.get(0).discountValue / 100) :
+                                package.offers.get(0).discountValue
+                            )
+                        , 0, 2)
+                    }"></span>
+                </span>
+            </span>
+        </h4>
+
+
+        <!-- OFFERS LIST -->
+        <div th:if="${package.offers != null and !package.offers.isEmpty()}" class="mt-2">
+            <h5>Available Offers:</h5>
+            <ul>
+                <li th:each="o : ${package.offers}">
+                    <b th:text="${o.name}"></b> —
+                    <span th:text="${o.discountValue}"></span>
+                    <span th:text="${o.discountType == 'PERCENT' ? '%' : '$'}"></span>
+                    <span> valid till </span>
+                    <span th:text="${#temporals.format(o.endDate, 'dd MMM yyyy')}"></span>
+                </li>
+            </ul>
+        </div>
+
+        <h5>Duration: <span th:text="${package.days}"></span> Days</h5>
+    </div>
+
+    <hr>
+
+    <!-- ITINERARY -->
+    <h4>Itinerary</h4>
+
+    <div th:if="${package.itinerary != null}">
+        <div th:each="line : ${package.itinerary.split('\n')}">
+
+            <!-- Skip empty lines -->
+            <div th:if="${line.trim() != ''}">
+
+                <!-- Highlight Day headings -->
+                <p th:if="${#strings.startsWith(line, 'Day')}"
+                   class="fw-bold mt-3"
+                   style="font-size: 1.1rem; color: #b91c1c;">
+                    <span th:text="${line}"></span>
+                </p>
+
+                <!-- Normal lines -->
+                <p th:unless="${#strings.startsWith(line, 'Day')}"
+                   style="margin-left: 15px;">
+                    • <span th:text="${line}"></span>
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+
+    <hr>
+
+
+    <!-- INCLUDED SERVICES -->
+    <h4>Included Services</h4>
+    <ul>
+        <li th:each="link : ${package.linkedServices}">
+            <span>Hotel: </span>
+            <b th:text="${link.hotel.name}"></b>,
+
+            <span>Transport: </span>
+            <b>
+                <span th:text="${link.transport.vehicleType}"></span>
+                — Seats: <span th:text="${link.transport.seats}"></span>
+                — Driver: <span th:text="${link.transport.driverName}"></span>
+            </b>
+        </li>
+    </ul>
+
+    <button class="btn-red mt-3"
+            th:onclick="'window.location.href=\'/packages/' + ${package.id} + '/book\''">
+        Book Package
+    </button>
+
+</div>
+
+<!-- FOOTER -->
+<div th:replace="fragments/user-footer :: footer"></div>
+
+</body>
+</html>
+
+
+
+
